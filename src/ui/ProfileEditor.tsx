@@ -121,12 +121,14 @@ export function ProfileEditor({
     () =>
       assembly.parts.map((part) => {
         const s = part.path.samples;
+        // Bar 2 is moved as a whole along +Y (the initial thickness normal), exactly as in the 3D
+        // view – not along each sample's own normal, which turns with the bends.
         const off = part.offset;
         // Moved like the sketch: the dimension point of end A is the origin.
         const side = (k: number) =>
           s.map((q) => ({
-            x: q.p.x + q.n.x * (off + (k * T) / 2) + g.origin.x,
-            y: q.p.y + q.n.y * (off + (k * T) / 2) + g.origin.y,
+            x: q.p.x + (q.n.x * k * T) / 2 + g.origin.x,
+            y: q.p.y + (q.n.y * k * T) / 2 + off + g.origin.y,
           }));
         return { index: part.index, pts: [...side(1), ...side(-1).reverse()] };
       }),
