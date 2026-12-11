@@ -1,0 +1,23 @@
+# Self-hosted RustDesk server (ID/rendezvous + relay) for remote access to the shop-floor PCs.
+# Installed on the VPS in /opt/rustdesk by deploy/deploy-rustdesk.ps1. Host networking, so the
+# ports are exactly 21115-21117 TCP and 21116 UDP. Keys live in ./data (id_ed25519 / .pub).
+services:
+  hbbs:
+    container_name: rustdesk-hbbs
+    image: rustdesk/rustdesk-server:latest
+    command: hbbs
+    network_mode: host
+    volumes:
+      - ./data:/root
+    depends_on:
+      - hbbr
+    restart: unless-stopped
+
+  hbbr:
+    container_name: rustdesk-hbbr
+    image: rustdesk/rustdesk-server:latest
+    command: hbbr
+    network_mode: host
+    volumes:
+      - ./data:/root
+    restart: unless-stopped

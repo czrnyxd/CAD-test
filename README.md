@@ -19,6 +19,8 @@ Po `npm run dev` otwórz na tablecie adres `http://<ip-komputera>:5173`.
 
 `server/server.mjs` (Node, bez zależności) przechowuje projekty i wspólne ustawienia maszyny jako pliki JSON, z historią wersji i koszem, i jednocześnie serwuje aplikację. Dostęp chroni kod dostępu (`API_TOKEN`). Aplikacja zapisuje zawsze najpierw lokalnie, a gdy jest połączenie, synchronizuje się z serwerem (Ustawienia → Serwer; status na pasku stanu). Wdrożenie Dockerem obok innych usług: **[docs/DEPLOY.md](docs/DEPLOY.md)**.
 
+Zdalny dostęp do komputerów przy maszynach (własny serwer RustDesk na tym samym VPS): **[docs/RUSTDESK.md](docs/RUSTDESK.md)**.
+
 ```bash
 API_TOKEN=tajny-kod npm run server   # lokalnie: aplikacja + API na http://localhost:8080
 ```

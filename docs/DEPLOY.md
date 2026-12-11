@@ -53,6 +53,8 @@ dostępu → **Połącz** → „Dodaj do ekranu głównego”.
 **Kopie zapasowe** projektów (na serwerze): `docker cp busbar-cad:/data /root/busbar-backup-$(date +%F)`
 – szczegóły i cron niżej. Logi: `cd /opt/busbar-cad/src && docker compose -p busbar-cad logs --tail=100`.
 
+**Zdalny dostęp** do komputerów przy maszynach (RustDesk na tym samym VPS): [RUSTDESK.md](RUSTDESK.md).
+
 ---
 
 Poniżej opis ogólny (inny serwer, nginx, bez skryptu PowerShell).
